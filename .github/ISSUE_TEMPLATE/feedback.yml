@@ -1,0 +1,31 @@
+name: Mod feedback
+description: Report a problem, suggest an idea or say what you liked
+title: "[Feedback] "
+body:
+  - type: markdown
+    attributes:
+      value: Feedback here is public. Don't include personal details.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of feedback?
+      options: [Something is broken, Idea or request, Other]
+    validations:
+      required: true
+  - type: input
+    id: mod
+    attributes:
+      label: Which mod?
+      placeholder: Breakable Map Objects
+  - type: input
+    id: version
+    attributes:
+      label: Game version and map
+      placeholder: BeamNG.drive 0.x, map name
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What happened, or what would you like?
+    validations:
+      required: true
