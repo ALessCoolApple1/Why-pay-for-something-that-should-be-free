@@ -4,121 +4,292 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why pay for something that’s free?</title>
-<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<meta name="description" content="Free BeamNG.drive mods: realistic tire smoke, breakable map objects, and a pack with both.">
+<meta property="og:title" content="Why pay for something that should be free?">
+<meta property="og:description" content="Free BeamNG.drive mods: realistic tire smoke, breakable map objects, and a pack with both.">
+<meta property="og:image" content="https://alesscoolapple1.github.io/Why-pay-for-something-that-should-be-free/media/smoke.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbfdfb;--ink:#10281c;--green:#1f6b45;--mint:#dcede2;--on:#fbfdfb;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1f17;--ink:#e8f3ec;--green:#8fd0a9;--mint:#193427;--on:#0f1f17;color-scheme:dark}}
-*{box-sizing:border-box;border-radius:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
-header{background:var(--mint);border-bottom:6px solid var(--green)}
-.wrap{max-width:820px;margin:auto;padding:40px 20px}
-h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0}
-h1{font-size:clamp(2.8rem,11vw,6rem)}
-h1 span{display:inline-block;background:var(--green);color:var(--on);padding:0 .2em;margin-top:.1em;transform:rotate(-2deg)}
-h2{font-size:2rem;margin-bottom:16px}
-input{appearance:none;width:100%;padding:12px;font:inherit;color:inherit;background:var(--bg);border:3px solid var(--ink);margin-bottom:24px}
-ul{list-style:none;padding:0;margin:0}
-li{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:16px;margin-bottom:20px;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--green)}
-li p{margin:0}
-a{background:var(--green);color:var(--on);font-weight:700;text-decoration:none;padding:10px 18px}
-a:hover{text-decoration:underline}
-a:focus-visible,input:focus-visible{outline:3px dashed var(--green);outline-offset:3px}
-footer{border-top:6px solid var(--green);line-height:2.4}
-footer a{display:inline-block}
-.support{line-height:2.4}
-.support a{display:inline-block}
+:root{--bg:#0f1f17;--ink:#e8f3ec;--green:#8fd0a9;--mint:#193427;--on:#0f1f17;--sky:#1c3550;--hill:#1a2f45;--near:#18362a;--road:#2a302d;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(2rem,5vw,3.25rem)}
+h3{font-size:clamp(1.7rem,3.6vw,2.6rem)}
+p{margin:0;max-width:62ch}
+img,video{display:block;max-width:100%}
+.band{padding:clamp(40px,6vw,84px) max(5vw,18px)}
+.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 24px;font:700 1.05rem/1.2 Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer;background:var(--green);color:var(--on);border:3px solid var(--green)}
+.btn:hover{text-decoration:underline}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px dashed currentColor;outline-offset:4px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* first screen: always dark, it lies on the film */
+.hero{position:relative;min-height:min(92svh,860px);display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:#12201a;overflow:hidden}
+.hero video{position:absolute;left:0;bottom:17%;width:104%;max-width:none;height:100%;object-fit:cover;object-position:50% 100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#08140dcc,#08140d00 24%,#08140d00 48%,#12201a 84%)}
+.hero>*{position:relative;z-index:1}
+.hero video{z-index:0}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:14px max(5vw,18px)}
+nav b{font:400 1.35rem Anton,Impact,sans-serif;text-transform:uppercase;margin-right:auto}
+nav a{color:#fff;font-weight:700;text-decoration:none;padding:10px 0}
+nav a:hover{text-decoration:underline}
+.top{padding:0 max(5vw,18px) clamp(28px,5vw,56px)}
+.top .in{display:grid;gap:18px;width:100%}
+h1{font-size:min(5.6rem,10.2vw)}
+h1 span{display:inline-block;background:#1f6b45;color:#fff;padding:0 .18em;margin:.08em 0 .06em -.04em;transform:rotate(-2deg)}
+.top p{font-size:clamp(1.05rem,1.8vw,1.3rem)}
+.still{position:absolute;z-index:2;right:14px;bottom:14px;min-height:44px;padding:8px 14px;font:700 .95rem Barlow,system-ui,sans-serif;background:#08140db3;color:#fff;border:2px solid #fff;cursor:pointer}
+
+/* the paywall */
+.wall{background:var(--mint)}
+.wall .in{display:grid;gap:18px}
+#game{display:block;width:100%;height:clamp(250px,34vw,380px);touch-action:manipulation;cursor:pointer;border:3px solid var(--ink)}
+#said{font-weight:700;font-size:1.15rem;min-height:1.6em}
+#gas{user-select:none;-webkit-user-select:none;touch-action:none}
+.meter{flex:1 1 160px;max-width:320px;height:18px;border:3px solid var(--ink)}
+.meter i{display:block;height:100%;width:0;background:var(--green)}
+
+/* mods */
+#mods .in{display:grid;gap:clamp(40px,6vw,84px)}
+.mod{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center}
+.mod:nth-of-type(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.mod:nth-of-type(even) .film{order:2}
+.film{border:3px solid var(--ink);box-shadow:10px 10px 0 var(--green);aspect-ratio:16/9;width:100%;object-fit:cover;background:var(--mint)}
+.say{display:grid;gap:14px;justify-items:start}
+.say ul{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.small{font-size:.95rem}
+.pack{background:#1f6b45;color:#fff}
+.pack .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.pack h2{margin-bottom:12px}
+.pack .btn{background:#fff;color:#10281c;border-color:#fff;font-size:1.2rem;min-height:64px;padding:14px 32px}
+.pack p+p{margin-top:8px}
+#search{appearance:none;width:100%;padding:12px;font:inherit;color:inherit;background:var(--bg);border:3px solid var(--ink)}
+
+ol{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);counter-reset:s}
+ol li{counter-increment:s;border-top:6px solid var(--green);padding-top:14px}
+ol li::before{content:counter(s);display:block;font:400 3rem/1 Anton,Impact,sans-serif;color:var(--green);margin-bottom:8px}
+code{font:inherit;font-weight:700;overflow-wrap:anywhere}
+.foot{background:var(--mint)}
+footer{padding:28px max(5vw,18px);font-size:1rem}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer a{color:inherit;font-weight:700;padding:8px 0}
+
 dialog{max-width:440px;width:calc(100% - 40px);padding:24px;background:var(--bg);color:var(--ink);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--green)}
 dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog h2{font-size:1.8rem;margin-bottom:8px}
 dialog p{margin:0 0 12px}
-.free{font-weight:700}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 12px}
-.actions a,.actions button{font:inherit;font-weight:700;padding:10px 18px;cursor:pointer}
-.actions a,.actions button{background:var(--bg);color:var(--ink);border:3px solid var(--ink)}
-dialog:not([open]){display:none}
-.actions a:focus-visible,.actions button:focus-visible{outline:3px dashed var(--green);outline-offset:3px}
-dialog label{font-size:.9rem;display:flex;align-items:center;gap:8px;cursor:pointer}
-dialog input[type=checkbox]{appearance:auto;width:18px;height:18px;margin:0;padding:0;border:0;accent-color:var(--green)}
+dialog label{font-size:.95rem;display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
+dialog input{width:20px;height:20px;margin:0;accent-color:var(--green)}
+dialog .row{margin:18px 0 8px}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  .mod,.mod:nth-of-type(even),.pack .in,ol{grid-template-columns:minmax(0,1fr)}
+  .mod:nth-of-type(even) .film{order:0}
+  .film{box-shadow:6px 6px 0 var(--green)}
+  .pack .btn{width:100%}
+  nav b{flex-basis:100%}
+  .hero video{width:100%;bottom:26%;height:80%;object-position:45% 100%}
+  .hero::after{background:linear-gradient(#08140dcc,#08140d00 30%,#08140d00 42%,#12201a 74%)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>Why pay for something<br><span>that SHOULD be free?</span></h1>
-  <p>Free mods, shared openly. Apps are coming later.</p>
-  <p class="support">Every mod here is free and made with AI (Claude). Tips are optional and mainly cover the Claude subscription, so better mods stay free for everyone. <a href="https://ko-fi.com/jinx625184" target="_blank" rel="noopener" aria-label="Tip on Ko-fi (opens in a new tab)">Tip on Ko-fi</a></p>
-</div></header>
-<main class="wrap">
-  <h2>Grab a mod</h2>
-  <input id="search" type="search" placeholder="Search mods" aria-label="Search mods">
-  <ul id="list"></ul>
-  <p id="empty" hidden>No mods match. Try a shorter search.</p>
-</main>
+<header class="hero">
+  <video class="play" poster="media/smoke.jpg" muted loop playsinline preload="auto" aria-label="A car doing donuts in BeamNG.drive inside a thick cloud of tire smoke">
+    <source src="media/smoke_hd.mp4" type="video/mp4" media="(min-width:761px)">
+    <source src="media/smoke.mp4" type="video/mp4">
+  </video>
+  <nav aria-label="Page">
+    <b>Why pay?</b>
+    <a href="#mods">Mods</a><a href="#install">How to install</a><a href="#support">Support me</a>
+  </nav>
+  <div class="top"><div class="in">
+    <h1>Why pay for something<br><span>that SHOULD be free?</span></h1>
+    <p>Free mods for BeamNG.drive. That smoke is one of them.</p>
+    <div class="row"><a class="btn" href="#pack">Get the mod pack</a><a class="btn line" href="#wall">Break the paywall</a></div>
+  </div></div>
+  <button class="still" type="button" id="still">Pause videos</button>
+</header>
+
+<section class="band wall" id="wall"><div class="in">
+  <h2>Go on, break the paywall</h2>
+  <p>Hold the button to spin the tires. The longer you hold, the harder you hit.</p>
+  <canvas id="game" role="img" aria-label="A small car in front of a fence made of price signs"></canvas>
+  <div class="row"><button class="btn" id="gas" type="button">Hold for gas</button><div class="meter" aria-hidden="true"><i id="power"></i></div><button class="btn line" id="again" type="button" hidden>Put it back up</button></div>
+  <p id="said" role="status"></p>
+</div></section>
+
+<section class="band pack" id="pack"><div class="in">
+  <div>
+    <h2>Mod pack: both mods, one file</h2>
+    <p id="pack-info"></p>
+    <p class="small" id="pack-note"></p>
+  </div>
+  <a class="btn" id="pack-link" download>Download the pack</a>
+</div></section>
+
+<main class="band" id="mods"><div class="in" id="list"></div></main>
+
+<section class="band wall" id="install"><div class="in">
+  <h2>How to install</h2>
+  <ol>
+    <li><p>Download a ZIP. Don’t unzip it.</p></li>
+    <li><p>Put it in your BeamNG <code>mods</code> folder. In the BeamNG launcher, choose Manage User Folder to find it.</p></li>
+    <li><p>Start the game. Updating? Delete the old ZIP first.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="support"><div class="in say">
+  <h2>Everything here is free</h2>
+  <p>Every mod is made with AI (Claude). If you want to help, you can send me a few dollars on Ko-fi. It mainly pays for the Claude subscription, so better mods stay free for everyone. Apps are coming later.</p>
+  <a class="btn" href="https://ko-fi.com/jinx625184" target="_blank" rel="noopener" aria-label="Support me on Ko-fi (opens in a new tab)">Support me on Ko-fi</a>
+</div></section>
+
+<footer class="foot"><div class="in">
+  <span>Shared with permission. Credit the people who made it.</span>
+  <a href="https://github.com/ALessCoolApple1/Why-pay-for-something-that-should-be-free/issues/new?template=feedback.yml" target="_blank" rel="noopener" aria-label="Send feedback on GitHub (needs a GitHub account, opens in a new tab)">Something broken, or got an idea? Send feedback</a>
+</div></footer>
+
 <dialog id="thanks" aria-labelledby="thanks-title">
   <h2 id="thanks-title">Your download is starting</h2>
-  <p class="free">This mod is free. You don't have to pay anything.</p>
-  <p>These mods are made with AI (Claude). Tips mainly pay for the Claude subscription, so better mods can stay free for everyone.</p>
-  <p>Tipping is completely optional.</p>
-  <div class="actions">
-    <a href="https://ko-fi.com/jinx625184" target="_blank" rel="noopener" aria-label="Tip on Ko-fi (optional, opens in a new tab)">Tip on Ko-fi</a>
-    <button type="button" id="no-thanks" autofocus>No thanks</button>
+  <p><b>This mod is free. You don't have to pay anything.</b></p>
+  <p>These mods are made with AI (Claude). Support mainly pays for the Claude subscription, so better mods can stay free for everyone.</p>
+  <p>Supporting me is completely optional.</p>
+  <div class="row">
+    <a class="btn line" href="https://ko-fi.com/jinx625184" target="_blank" rel="noopener" aria-label="Support me on Ko-fi (optional, opens in a new tab)">Support me on Ko-fi</a>
+    <button class="btn line" type="button" id="no-thanks" autofocus>No thanks</button>
   </div>
   <label><input type="checkbox" id="dont-ask"> Don't show this again</label>
 </dialog>
-<footer><div class="wrap">Shared with permission. Credit the people who made it.<br>Something broken, or got an idea? <a href="https://github.com/ALessCoolApple1/Why-pay-for-something-that-should-be-free/issues/new?template=feedback.yml" target="_blank" rel="noopener" aria-label="Send feedback on GitHub (needs a GitHub account, opens in a new tab)">Send feedback</a></div></footer>
+
 <script>
 // Add your mods here. Put each file in a GitHub release and link to it: GitHub then counts the downloads
-// (a number only, nothing about the visitor).
+// (a number only, nothing about the visitor). film: a short MP4 and a JPG with the same name in "media".
+const base = "https://github.com/ALessCoolApple1/Why-pay-for-something-that-should-be-free/releases/download/v1.1/";
+const pack = { info: "Tire Smoke 1.0 and Breakable Map Objects 1.1 for BeamNG.drive.", note: "ZIP, 3.8 MB. Use the pack or the single mods, not both at once.", path: base + "why_pay_pack_1_0.zip" };
 const files = [
-  { name: "Breakable Map Objects", info: "BeamNG.drive, version 1.0, ZIP. Fences, guardrails, poles, signs, lamps, barriers and more break when you hit them. Some map objects still stay solid, and maps take longer to load. Updating? Delete the old ZIP from your mods folder first", path: "https://github.com/ALessCoolApple1/Why-pay-for-something-that-should-be-free/releases/download/v1.0/wpf_swap_v1_0.zip"}
+  { name: "Tire Smoke", film: "smoke", alt: "Tire smoke rolling around a car doing donuts",
+    info: "Smoke that moves like real air. It fills the wheel wells, spills over the fenders, and gets blown around by the car and its exhaust.",
+    points: ["A gentle slide gives a wisp. Hot, fast-spinning tires give thick white clouds.", "Tested with Vulkan and DirectX 12. DirectX 11 is not tested yet.", "On an RX 6650 XT at 1080p: about 60 fps, or 46 with the camera right in the smoke.", "Switch off other tire smoke mods first."],
+    small: "BeamNG.drive 0.41, version 1.0, ZIP, 3.6 MB", path: base + "tire_smoke_1_0.zip" },
+  { name: "Breakable Map Objects", film: "crash", alt: "A car bursting through a chain-link fence, then knocking down a lamp post, a mailbox and a shelter",
+    info: "Fences, guardrails, poles, signs, lamps, barriers and more break when you hit them.",
+    points: ["New in 1.1: adds fewer breakable objects when your memory runs low, and no longer crowds the vehicle menu.", "Some map objects still stay solid.", "Maps take longer to load."],
+    small: "BeamNG.drive 0.41, version 1.1, ZIP, 0.2 MB", path: base + "breakable_map_objects_1_1.zip" }
 ];
-const list = document.getElementById("list");
-const search = document.getElementById("search");
-function show() {
-  const q = search.value.toLowerCase();
-  const found = files.filter(f => (f.name + " " + f.info).toLowerCase().includes(q));
-  list.replaceChildren(...found.map(f => {
-    const li = document.createElement("li");
-    const text = document.createElement("div");
-    const title = document.createElement("strong");
-    const info = document.createElement("p");
-    const link = document.createElement("a");
-    title.textContent = f.name;
-    info.textContent = f.info;
-    link.href = f.path;
-    link.download = "";
-    link.textContent = "Download";
-    text.append(title, info);
-    li.append(text, link);
-    return li;
-  }));
-  document.getElementById("empty").hidden = found.length > 0;
+const $ = id => document.getElementById(id);
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+$("pack-info").textContent = pack.info; $("pack-note").textContent = pack.note; $("pack-link").href = pack.path;
+$("list").append(...files.map(f => {
+  const v = el("video", { className: "film play", src: "media/" + f.film + ".mp4", poster: "media/" + f.film + ".jpg", muted: true, loop: true, playsInline: true, preload: "none" });
+  v.setAttribute("aria-label", f.alt);
+  return el("article", { className: "mod" }, v, el("div", { className: "say" },
+    el("h3", { textContent: f.name }), el("p", { textContent: f.info }), el("ul", {}, ...f.points.map(p => el("li", { textContent: p }))),
+    el("p", { className: "small", textContent: f.small }), el("a", { className: "btn", href: f.path, download: "", textContent: "Download " + f.name })));
+}));
+
+// Films play only while they can be seen, and not at all for people who asked for less motion.
+const calm = matchMedia("(prefers-reduced-motion:reduce)");
+{
+  let off = calm.matches; const seen = new Set(), films = [...document.querySelectorAll("video.play")];
+  const set = () => { for (const v of films) { if (!off && seen.has(v)) v.play().catch(() => {}); else v.pause(); } $("still").textContent = off ? "Play videos" : "Pause videos"; };
+  const watch = new IntersectionObserver(l => { for (const x of l) x.isIntersecting ? seen.add(x.target) : seen.delete(x.target); set(); }, { threshold: .2 });
+  films.forEach(v => watch.observe(v));
+  $("still").addEventListener("click", () => { off = !off; set(); });
+  set();
 }
-const thanks = document.getElementById("thanks");
-const dontAsk = document.getElementById("dont-ask");
-// Shown at most once per visit, and never again after "Don't show this again".
-function quiet() {
-  try { return localStorage.getItem("tipPromptOff") === "1" || sessionStorage.getItem("tipPromptShown") === "1"; } catch (e) { return false; }
+
+// The download always starts; the support box only appears next to it. At most once per visit, and never again after "Don't show this again".
+{
+  const thanks = $("thanks"), dontAsk = $("dont-ask");
+  const quiet = () => { try { return localStorage.getItem("tipPromptOff") === "1" || sessionStorage.getItem("tipPromptShown") === "1"; } catch (e) { return false; } };
+  document.addEventListener("click", e => {
+    if (!e.target.closest("a[download]") || quiet() || !thanks.showModal) return;
+    setTimeout(() => { if (thanks.open) return; thanks.showModal(); $("no-thanks").focus(); try { sessionStorage.setItem("tipPromptShown", "1"); } catch (e) {} }, 300);
+  });
+  dontAsk.addEventListener("change", () => { try { dontAsk.checked ? localStorage.setItem("tipPromptOff", "1") : localStorage.removeItem("tipPromptOff"); } catch (e) {} });
+  $("no-thanks").addEventListener("click", () => thanks.close());
+  thanks.querySelector("a").addEventListener("click", () => thanks.close());
 }
-// The download always starts; the tip box only appears next to it.
-list.addEventListener("click", e => {
-  if (!e.target.closest("a[download]") || quiet() || !thanks.showModal) return;
-  setTimeout(() => {
-    if (thanks.open) return;
-    thanks.showModal();
-    document.getElementById("no-thanks").focus();
-    try { sessionStorage.setItem("tipPromptShown", "1"); } catch (e) {}
-  }, 300);
-});
-dontAsk.addEventListener("change", () => {
-  try {
-    if (dontAsk.checked) localStorage.setItem("tipPromptOff", "1");
-    else localStorage.removeItem("tipPromptOff");
-  } catch (e) {}
-});
-document.getElementById("no-thanks").addEventListener("click", () => thanks.close());
-thanks.querySelector("a").addEventListener("click", () => thanks.close());
-search.addEventListener("input", show);
-show();
+
+// The paywall: hold for wheelspin, let go to crash through the price signs.
+{
+  const c = $("game"), g = c.getContext("2d"), signs = ["$4.99", "VIP only", "$10 a month", "Early access", "$14.99", "Members only", "$25 tier", "Subscribe"];
+  const colors = ["#c8372d", "#2f5fa8", "#e0a21b", "#7a3f98", "#c8372d", "#2f5fa8", "#e0a21b", "#7a3f98"];
+  let W = 0, HH = 0, road = 0, u = 1, wall = [], bits = [], smoke = [], car, power = 0, held = false, last = 0, raf = 0, shake = 0;
+  const cloud = document.createElement("canvas"); cloud.width = cloud.height = 128;
+  { const k = cloud.getContext("2d"); for (const [x, y, r] of [[64, 66, 58], [44, 58, 34], [84, 54, 36], [66, 40, 32]]) { const f = k.createRadialGradient(x, y, 0, x, y, r); f.addColorStop(0, "rgba(255,255,255,.3)"); f.addColorStop(1, "rgba(255,255,255,0)"); k.fillStyle = f; k.fillRect(0, 0, 128, 128); } }
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const home = () => (W > 700 ? 90 : 34) * u;
+  function build() {
+    const r = Math.min(devicePixelRatio || 1, 2); W = c.clientWidth; HH = c.clientHeight; c.width = W * r; c.height = HH * r; g.setTransform(r, 0, 0, r, 0, 0);
+    u = Math.min(1, Math.max(.5, W / 900)); road = HH - 46 * u; const wide = 112 * u, from = home() + (W > 700 ? 230 : 190) * u, n = Math.max(2, Math.min(signs.length, Math.floor((W - from - 14) / wide)));
+    wall = Array.from({ length: n }, (_, i) => ({ x: from + i * wide, w: wide - 10 * u, h: (92 + (i % 3) * 16) * u, i, up: true }));
+    bits = []; smoke = []; car = { x: home(), v: 0, go: false, spin: 0, lean: 0 }; power = 0; $("again").hidden = true; $("said").textContent = ""; $("gas").disabled = $("gas").hidden = false; draw();
+  }
+  function smash(s) {
+    s.up = false; shake = 9 * u; const cols = 4, rows = 3, h = s.h * .62, top = road - s.h;
+    for (let a = 0; a < cols; a++) for (let b = 0; b < rows; b++) bits.push({ s, a, b, w: s.w / cols, h: h / rows, x: s.x + (a + .5) * s.w / cols, y: top + (b + .5) * h / rows, vx: car.v * (.35 + Math.random() * .7), vy: -(80 + Math.random() * 340) * u, r: 0, vr: (Math.random() - .5) * 14 });
+    for (const p of [.14, .86]) bits.push({ post: true, w: 7 * u, h: s.h, x: s.x + s.w * p, y: road - s.h / 2, vx: car.v * (.3 + Math.random() * .4), vy: -(60 + Math.random() * 160) * u, r: 0, vr: 3 + Math.random() * 5 });
+  }
+  const puff = (x, n) => { while (n-- > 0 && smoke.length < 220) smoke.push({ x: x + (Math.random() - .5) * 14 * u, y: road - 6 * u, vx: (-70 - Math.random() * 120) * u, vy: (-14 - Math.random() * 40) * u, r: (12 + Math.random() * 12) * u, t: 0, life: 1.6 + Math.random() * 1.6, a: Math.random() * 6 }); };
+  function plate(s) { g.fillStyle = colors[s.i]; g.fillRect(-s.w / 2, -s.h * .31, s.w, s.h * .62); g.strokeStyle = "#fff"; g.lineWidth = 3 * u; g.strokeRect(-s.w / 2 + 5 * u, -s.h * .31 + 5 * u, s.w - 10 * u, s.h * .62 - 10 * u); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; let z = 26 * u; g.font = z + "px Anton,Impact,sans-serif"; const m = g.measureText(signs[s.i]).width; if (m > s.w - 22 * u) g.font = z * (s.w - 22 * u) / m + "px Anton,Impact,sans-serif"; g.fillText(signs[s.i], 0, 2 * u); }
+  function drawCar() {
+    g.save(); g.translate(car.x, road); g.scale(u, u); g.fillStyle = "#0004"; g.beginPath(); g.ellipse(74, 3, 80, 6, 0, 0, 7); g.fill();
+    g.save(); g.translate(74, -14); g.rotate(-car.lean); g.translate(-74, 14);
+    g.fillStyle = "#1f6b45"; g.beginPath(); g.moveTo(2, -16); g.lineTo(3, -36); g.quadraticCurveTo(4, -42, 14, -43); g.lineTo(36, -45); g.lineTo(52, -64); g.quadraticCurveTo(55, -67, 62, -67); g.lineTo(88, -67); g.quadraticCurveTo(94, -67, 98, -63); g.lineTo(114, -45); g.lineTo(138, -40); g.quadraticCurveTo(148, -38, 148, -28); g.lineTo(148, -16); g.closePath(); g.fill();
+    g.fillStyle = "#174f33"; g.fillRect(2, -22, 146, 8); g.fillStyle = "#cfe3ee"; g.beginPath(); g.moveTo(44, -46); g.lineTo(56, -61); g.lineTo(74, -61); g.lineTo(74, -46); g.moveTo(79, -46); g.lineTo(79, -61); g.lineTo(90, -61); g.lineTo(106, -46); g.fill();
+    g.fillStyle = "#fff"; g.fillRect(3, -38, 94, 3); g.fillStyle = "#ffe9a3"; g.fillRect(141, -36, 6, 8); g.fillStyle = "#d63b30"; g.fillRect(2, -37, 5, 9); g.fillStyle = "#10281c"; g.fillRect(-6, -46, 26, 4); g.fillRect(4, -44, 3, 6); g.restore();
+    for (const x of [32, 118]) { g.save(); g.translate(x, -14); g.fillStyle = "#15191a"; g.beginPath(); g.arc(0, 0, 15, 0, 7); g.fill(); g.rotate(x < 50 ? car.spin : car.x / (15 * u)); g.strokeStyle = "#d9dfdc"; g.lineWidth = 3; g.beginPath(); for (let k = 0; k < 5; k++) { g.moveTo(0, 0); g.lineTo(Math.cos(k * 1.2566) * 9, Math.sin(k * 1.2566) * 9); } g.stroke(); g.beginPath(); g.arc(0, 0, 9.5, 0, 7); g.stroke(); g.restore(); }
+    g.restore();
+  }
+  function draw() {
+    const jx = (Math.random() - .5) * shake, jy = (Math.random() - .5) * shake; g.save(); g.fillStyle = css("--sky"); g.fillRect(0, 0, W, HH); g.translate(jx, jy);
+    for (const [k, h, n] of [["--hill", .5, 1.3], ["--near", .3, 2.1]]) { g.fillStyle = css(k); g.beginPath(); g.moveTo(-20, HH); for (let x = -20; x <= W + 20; x += 8) g.lineTo(x, road - HH * h * (.55 + .28 * Math.sin(x / (150 * u) * n + h * 9) + .17 * Math.sin(x / (61 * u) * n))); g.lineTo(W + 20, HH); g.fill(); }
+    const left = wall.filter(s => s.up).length;
+    if (left < wall.length) { g.globalAlpha = 1 - left / wall.length; g.fillStyle = css("--ink"); g.textAlign = "center"; g.textBaseline = "middle"; g.font = Math.min(150 * u, HH * .48) + "px Anton,Impact,sans-serif"; g.fillText("$0.00", W * .56, HH * .36); g.globalAlpha = 1; }
+    g.fillStyle = css("--road"); g.fillRect(-20, road - 12 * u, W + 40, HH); g.fillStyle = css("--line"); for (let x = 0; x < W; x += 74 * u) g.fillRect(x, road + 20 * u, 40 * u, 5 * u);
+    for (const s of wall) if (s.up) { g.fillStyle = "#5d4a36"; for (const p of [.14, .86]) g.fillRect(s.x + s.w * p - 3.5 * u, road - s.h, 7 * u, s.h); g.save(); g.translate(s.x + s.w / 2, road - s.h + s.h * .31); plate(s); g.restore(); }
+    for (const b of bits) { g.save(); g.translate(b.x, b.y); g.rotate(b.r); if (b.post) { g.fillStyle = "#5d4a36"; g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); } else { g.beginPath(); g.rect(-b.w / 2, -b.h / 2, b.w, b.h); g.clip(); g.translate(b.s.w / 2 - (b.a + .5) * b.w, b.s.h * .31 - (b.b + .5) * b.h); plate(b.s); } g.restore(); }
+    drawCar();
+    for (const p of smoke) { const k = p.t / p.life, r = p.r * (1 + k * 3.4); g.globalAlpha = Math.min(1, p.t * 7) * (1 - k) * .75; g.save(); g.translate(p.x, p.y); g.rotate(p.a + p.t * .4); g.drawImage(cloud, -r, -r, r * 2, r * 2); g.restore(); } g.globalAlpha = 1; g.restore();
+  }
+  function step(now) {
+    const dt = Math.min((now - last) / 1000 || .016, .04); last = now;
+    if (held && !car.go) { power = Math.min(1, power + dt / 1.5); car.spin += dt * (18 + power * 30); car.lean = .02 + power * .03 + Math.sin(now / 28) * .006; puff(car.x + 30 * u, Math.random() < .3 + power * .6 ? 1 : 0); shake = power * 2.2 * u; }
+    if (car.go) {
+      car.x += car.v * dt; car.spin += car.v * dt / (15 * u); car.v = Math.max(0, car.v - 170 * u * dt); car.lean *= .92; if (car.v > 260 * u) puff(car.x + 30 * u, 1);
+      for (const s of wall) if (s.up && car.x + 146 * u > s.x) { smash(s); car.v = Math.max(0, car.v - 68 * u); }
+      if (car.v < 6 || car.x > W + 60) { car.go = false; done(); }
+    }
+    for (const b of bits) { if (b.rest) continue; b.vy += 1150 * u * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt; const floor = road + 4 * u - Math.min(b.w, b.h) / 2; if (b.y > floor) { b.y = floor; b.vy *= -.32; b.vx *= .62; b.vr *= .5; if (Math.abs(b.vy) < 40) { b.vy = 0; b.vx *= .8; if (Math.abs(b.vx) < 8) b.rest = true; } } }
+    for (const p of smoke) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - 1.4 * dt; } smoke = smoke.filter(p => p.t < p.life); shake = Math.max(0, shake - 26 * dt);
+    $("power").style.width = power * 100 + "%"; draw(); raf = held || car.go || smoke.length || shake > 0 || bits.some(b => !b.rest) ? requestAnimationFrame(step) : 0;
+  }
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } };
+  function done() {
+    power = 0; const left = wall.filter(s => s.up).length;
+    if (left) { $("said").textContent = left + (left === 1 ? " sign" : " signs") + " still standing. Hold it longer."; car.x = home(); car.v = 0; car.lean = 0; } else { $("said").textContent = "$0.00. That’s what everything here costs."; $("gas").disabled = $("gas").hidden = true; $("again").hidden = false; }
+  }
+  const press = () => { if (car.go || held || $("gas").disabled) return; $("said").textContent = "";
+    if (calm.matches) { car.v = 300; for (const s of wall) s.up = false; car.v = 0; draw(); done(); return; }
+    held = true; wake(); };
+  const release = () => { if (!held) return; held = false; const n = wall.length; car.v = (250 + power * (330 + n * 105)) * u; car.go = true; wake(); };
+  for (const t of [$("gas"), c]) { t.addEventListener("pointerdown", e => { if (e.button) return; press(); }); t.addEventListener("contextmenu", e => e.preventDefault()); }
+  for (const n of ["pointerup", "pointercancel", "blur"]) addEventListener(n, release);
+  $("gas").addEventListener("keydown", e => { if ((e.key === " " || e.key === "Enter") && !e.repeat) { e.preventDefault(); press(); } });
+  $("gas").addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") release(); });
+  $("again").addEventListener("click", () => { build(); $("gas").focus(); });
+  let w0 = 0; new ResizeObserver(() => { if (c.clientWidth !== w0) { w0 = c.clientWidth; build(); } }).observe(c);
+  if (document.fonts) document.fonts.load("20px Anton").then(() => { if (car && !raf) draw(); });
+}
 </script>
 </body>
 </html>
